@@ -1,0 +1,30 @@
+/* Subtitle overlay */
+#readaloud-translator-subtitle {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.92);
+    color: white;
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    font-size: 24px;
+    max-width: 85%;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    z-index: 999999;
+    line-height: 1.6;
+    display: none;
+    transition: opacity 0.2s;
+}
+
+/* Enhanced highlighting for Edge Read Aloud */
+msreadoutspan.msreadout-line-highlight {
+    background-color: rgba(255, 235, 59, 0.3) !important;
+}
+
+msreadoutspan.msreadout-word-highlight {
+    background-color: rgba(255, 193, 7, 0.5) !important;
+    font-weight: 500;
+}

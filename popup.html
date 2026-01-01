@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Aloud Translator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 350px;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .content {
+            background: white;
+            padding: 20px;
+        }
+        
+        .toggle-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .toggle-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #e0e0e0;
+            color: #666;
+        }
+        
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .setting {
+            margin-bottom: 20px;
+        }
+        
+        .setting-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .setting-description {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+        
+        select, input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        input[type="range"] {
+            flex: 1;
+            padding: 0;
+        }
+        
+        .range-value {
+            min-width: 45px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 14px;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 20px 0;
+        }
+        
+        .info-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .info-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .info-text {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .shortcut {
+            display: inline-block;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #667eea;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .status-badge.on {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-badge.off {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .footer {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌍 Read Aloud Translator</h1>
+        <p>Live translation for any webpage</p>
+    </div>
+    
+    <div class="content">
+        <div class="toggle-section">
+            <button id="toggleBtn" class="toggle-btn">
+                <span id="btnText">Start Translator</span>
+            </button>
+            <span id="statusBadge" class="status-badge off">OFF</span>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="setting">
+            <label class="setting-label">Translation Language</label>
+            <p class="setting-description">Choose which language to translate to</p>
+            <select id="languageSelect">
+                <option value="fa">Persian (فارسی)</option>
+                <option value="ar">Arabic (العربية)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="it">Italian (Italiano)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="ru">Russian (Русский)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ko">Korean (한국어)</option>
+                <option value="zh-CN">Chinese Simplified (简体中文)</option>
+                <option value="zh-TW">Chinese Traditional (繁體中文)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="tr">Turkish (Türkçe)</option>
+                <option value="pl">Polish (Polski)</option>
+                <option value="nl">Dutch (Nederlands)</option>
+                <option value="sv">Swedish (Svenska)</option>
+                <option value="he">Hebrew (עברית)</option>
+                <option value="th">Thai (ไทย)</option>
+                <option value="vi">Vietnamese (Tiếng Việt)</option>
+            </select>
+        </div>
+        
+        <div class="setting">
+            <label class="setting-label">Subtitle Size</label>
+            <p class="setting-description">Adjust subtitle text size</p>
+            <div class="range-container">
+                <input type="range" id="fontSizeRange" min="14" max="36" step="2" value="24">
+                <span class="range-value" id="fontSizeValue">24px</span>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-title">📖 How to use:</div>
+            <div class="info-text">
+                1. Click "Start Translator" above<br>
+                2. Press <span class="shortcut">Ctrl+Shift+U</span> on any webpage<br>
+                3. Subtitles will appear at the bottom!
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Translations powered by Google Translate<br>
+        Works on any webpage • 100+ languages supported
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
